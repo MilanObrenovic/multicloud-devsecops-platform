@@ -1,0 +1,57 @@
+name: Bug report
+description: Report something that is broken or behaves unexpectedly.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. Follow [SECURITY.md](https://github.com/MilanObrenovic/multicloud-devsecops-platform/blob/main/SECURITY.md) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Application (monolith)
+        - Application (microservices)
+        - Infrastructure (Terraform / OpenTofu)
+        - Configuration management (Ansible)
+        - Kubernetes / Helm / GitOps
+        - CI/CD
+        - Observability
+        - Security / policy
+        - Documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: cloud
+    attributes:
+      label: Cloud provider
+      options:
+        - Not cloud-specific
+        - AWS
+        - Azure
+        - GCP
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run ...
+        2. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Logs, plan output or error messages. Remove any secrets or account identifiers.
+      render: shell
