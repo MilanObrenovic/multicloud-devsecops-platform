@@ -1,0 +1,12 @@
+# Normalize line endings to LF in the repository.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+
+# Generated or vendored files: collapse in diffs, exclude from language stats.
+**/package-lock.json linguist-generated=true -diff
+**/.terraform.lock.hcl linguist-generated=true

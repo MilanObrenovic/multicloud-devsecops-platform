@@ -1,0 +1,7 @@
+# Code owners are requested for review automatically on pull requests.
+# https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Later rules take precedence. As the platform grows, paths are assigned to
+# dedicated teams (e.g. @org/platform-aws, @org/security).
+
+* @MilanObrenovic
