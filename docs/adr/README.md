@@ -11,3 +11,4 @@ records from the [template](0000-template.md).
 | [0003](0003-support-terraform-and-opentofu.md) | Support both Terraform and OpenTofu | Accepted |
 | [0004](0004-ship-quill-as-monolith-and-microservices.md) | Ship Quill as both a monolith and microservices | Accepted |
 | [0005](0005-deliver-aws-first-then-azure-and-gcp.md) | Deliver AWS first, then Azure and GCP | Accepted |
+| [0006](0006-govern-ai-coding-agents-with-deterministic-guardrails.md) | Govern AI coding agents with deterministic guardrails | Accepted |

@@ -78,6 +78,7 @@ flowchart LR
 | Observability | OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Datadog |
 | Security | OIDC federation, workload identity, External Secrets Operator, SOPS, cosign, SBOMs, Kyverno, OPA/Conftest, Falco |
 | Quality and cost | Terratest, k6, Infracost |
+| AI-assisted engineering | AGENTS.md, Claude Code hooks, skills and permission policies |
 
 Each tool is introduced in its own pull request. Significant choices are explained in an
 [architecture decision record](docs/adr/README.md).
@@ -125,6 +126,7 @@ The repository is a monorepo organised by concern rather than by cloud
 | [0003](docs/adr/0003-support-terraform-and-opentofu.md) | Support both Terraform and OpenTofu |
 | [0004](docs/adr/0004-ship-quill-as-monolith-and-microservices.md) | Ship Quill as both a monolith and microservices |
 | [0005](docs/adr/0005-deliver-aws-first-then-azure-and-gcp.md) | Deliver AWS first, then Azure and GCP |
+| [0006](docs/adr/0006-govern-ai-coding-agents-with-deterministic-guardrails.md) | Govern AI coding agents with deterministic guardrails |
 
 ## Roadmap
 
@@ -132,6 +134,7 @@ Delivered in phases ([ADR-0005](docs/adr/0005-deliver-aws-first-then-azure-and-g
 
 - [x] Repository governance: license, security policy, contribution guidelines, pre-commit hooks
 - [x] Architecture documentation and decision records
+- [x] Guardrails for AI coding agents: shared instructions, lint-on-edit hooks, permission policies
 - [ ] Quill monolith (Next.js and REST API)
 - [ ] CI: build, test, scan, SBOM and image signing
 - [ ] **Phase 1 – AWS:** network, ECS on Fargate, EKS, data services, OIDC federation
