@@ -1,0 +1,96 @@
+# ---------------------------------------------------------------------------
+# Secrets & credentials — never commit these
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kubeconfig
+kubeconfig*
+credentials*.json
+*service-account*.json
+.age/
+*.agekey
+
+# ---------------------------------------------------------------------------
+# Terraform / OpenTofu
+# ---------------------------------------------------------------------------
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+# Real variable values stay out of git; commit *.tfvars.example instead.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+# Terragrunt
+**/.terragrunt-cache/*
+
+# ---------------------------------------------------------------------------
+# Ansible
+# ---------------------------------------------------------------------------
+*.retry
+.vault_pass*
+vault-password*
+
+# ---------------------------------------------------------------------------
+# Helm
+# ---------------------------------------------------------------------------
+**/charts/*.tgz
+
+# ---------------------------------------------------------------------------
+# Node.js / Next.js
+# ---------------------------------------------------------------------------
+node_modules/
+.next/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------------
+# Go
+# ---------------------------------------------------------------------------
+bin/
+*.test
+*.out
+
+# ---------------------------------------------------------------------------
+# Python (Ansible tooling, scripts)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---------------------------------------------------------------------------
+# Editors & OS
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# AI agents (local, per-user settings only — shared config is committed)
+# ---------------------------------------------------------------------------
+.claude/settings.local.json
