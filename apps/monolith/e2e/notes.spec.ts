@@ -86,6 +86,24 @@ test.describe("notes", () => {
     await expect(noteTitles(page)).toHaveText(["Fragile"]);
   });
 
+  test("completes a delete even when the page is reloaded immediately", async ({ page, createNote, request }) => {
+    await createNote("Keep me");
+    const note = await createNote("Delete me");
+    // Hold the DELETE back, as on a slow network, so the reload happens before it is sent.
+    await page.route("**/api/v1/notes/*", async (route) => {
+      if (route.request().method() === "DELETE") await new Promise((resolve) => setTimeout(resolve, 1000));
+      await route.fallback();
+    });
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Delete Delete me" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
+    await expect(noteTitles(page)).toHaveText(["Keep me"]);
+    await page.reload();
+
+    await expect.poll(async () => (await request.get(`/api/v1/notes/${note.id}`)).status()).toBe(404);
+  });
+
   test("server-renders the first page without a client request", async ({ page, seedNotes }) => {
     await seedNotes(25);
     const listRequests: string[] = [];
