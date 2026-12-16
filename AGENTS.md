@@ -41,6 +41,27 @@ Work is done only when deterministic checks pass, not when the code looks right.
 
 4. For infrastructure changes, run `terraform validate` / `tofu validate` and a plan,
    and summarise the plan (adds, changes, destroys) in the pull request.
+5. For application changes, add or update tests in the same change and run them
+   (see [Testing](#testing)).
+
+## Testing
+
+Every new or changed component, hook, route handler, repository, module or Go package
+under `apps/` comes with a new or updated test in the same change
+([ADR-0008](docs/adr/0008-test-strategy-for-quill.md)). This is enforced: pre-commit
+rejects source files without a test, and the agent Stop hook rejects finishing work in
+which code changed but its test did not.
+
+- **Where tests go:** next to the source file. `name.test.ts(x)` for unit and component
+  tests, `name.int.test.ts` for integration tests against PostgreSQL, and
+  `apps/<app>/e2e/*.spec.ts` for Playwright. Go uses `name_test.go`.
+- **Layers:** unit for logic, component tests (Testing Library + MSW) for React, integration
+  (Testcontainers) for SQL and migrations, end to end (Playwright + axe) for user journeys and
+  accessibility. Go services use table-driven tests, `httptest` and `testcontainers-go`.
+- **Coverage:** the monolith's Vitest coverage thresholds must hold; never lower them to pass.
+- **Exemptions:** only for files tested another way, listed with a reason in `.require-tests-ignore`.
+- Never skip, delete or weaken a failing test to make a change pass; fix the code or the test's
+  wrong assumption, and say which.
 
 ## Conventions by area
 
