@@ -8,5 +8,5 @@
 *.ico binary
 
 # Generated or vendored files: collapse in diffs, exclude from language stats.
-**/package-lock.json linguist-generated=true -diff
+**/bun.lock linguist-generated=true
 **/.terraform.lock.hcl linguist-generated=true
