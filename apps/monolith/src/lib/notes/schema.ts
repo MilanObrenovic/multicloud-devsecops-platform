@@ -1,7 +1,5 @@
 import { z } from "zod";
-
-export const TITLE_MAX = 200;
-export const CONTENT_MAX = 100_000;
+import { CONTENT_MAX, TITLE_MAX } from "./types";
 
 const title = z.string().trim().min(1, "Title is required.").max(TITLE_MAX);
 const content = z.string().max(CONTENT_MAX);
