@@ -61,6 +61,7 @@ the build and release stages; see [ADR-0009](../adr/0009-secure-the-container-su
 | Stage | Tooling |
 |-------|---------|
 | Every pull request | pre-commit in CI: gitleaks, actionlint, zizmor, hadolint, required tests ([`lint.yml`](../../.github/workflows/lint.yml)) |
+| Every pull request | `CI passed` gate: always reports, passes only if every job for a changed area succeeded; with `pre-commit`, the required status checks for merging and auto-merge |
 | Pull request | Lint, type check, unit, component and integration tests with a coverage gate; Playwright end-to-end and accessibility tests |
 | Pull request | Image build and Trivy scan (vulnerabilities, secrets, misconfigurations) |
 | Merge to `main` | Push to GHCR, Trivy gate on the pushed digest, SARIF to code scanning |
