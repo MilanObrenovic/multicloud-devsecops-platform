@@ -64,6 +64,14 @@ pre-commit install --hook-type commit-msg
 pre-commit run --all-files
 ```
 
+## Tests
+
+Every change to application code under `apps/` includes new or updated tests, placed
+next to the source file. The `require-tests` pre-commit hook rejects source files that
+have no test; files tested another way are listed, with a reason, in
+`.require-tests-ignore`. See [ADR-0008](docs/adr/0008-test-strategy-for-quill.md) for
+which kind of test to write, and each app's README for the commands.
+
 ## Security
 
 Never commit credentials, state files or real variable values. Report

@@ -70,14 +70,15 @@ flowchart LR
 | Area | Tools |
 |------|-------|
 | Cloud providers | AWS, Azure, GCP |
-| Application | Next.js, TypeScript, Go, PostgreSQL, OpenAPI |
+| Application | Next.js, TypeScript, Bun, Drizzle ORM, TanStack Query, shadcn/ui, Tailwind CSS, Go, PostgreSQL, OpenAPI |
 | Containers and orchestration | Docker, Kubernetes, Helm, Kustomize, Gateway API |
 | Infrastructure as code | Terraform, OpenTofu, Terragrunt, Packer |
 | Configuration management | Ansible, Molecule |
 | CI/CD and GitOps | GitHub Actions, Jenkins, Argo CD, Argo Rollouts |
 | Observability | OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Datadog |
 | Security | OIDC federation, workload identity, External Secrets Operator, SOPS, cosign, SBOMs, Kyverno, OPA/Conftest, Falco |
-| Quality and cost | Terratest, k6, Infracost |
+| Testing | Vitest, Testing Library, MSW, Testcontainers, Playwright, axe-core, Terratest, k6 |
+| Cost | Infracost |
 | AI-assisted engineering | AGENTS.md, Claude Code hooks, skills and permission policies |
 
 Each tool is introduced in its own pull request. Significant choices are explained in an
@@ -89,7 +90,7 @@ Security controls are applied at every stage of delivery rather than at the end:
 
 | Stage | Controls |
 |-------|----------|
-| Commit | pre-commit hooks, secret scanning, Conventional Commits |
+| Commit | pre-commit hooks, secret scanning, Conventional Commits, tests required for changed code |
 | Pull request | Static analysis, dependency and IaC scanning, policy as code on Terraform plans |
 | Build | Minimal base images, SBOM generation, vulnerability scanning |
 | Release | Keyless image signing and build provenance |
@@ -127,6 +128,8 @@ The repository is a monorepo organised by concern rather than by cloud
 | [0004](docs/adr/0004-ship-quill-as-monolith-and-microservices.md) | Ship Quill as both a monolith and microservices |
 | [0005](docs/adr/0005-deliver-aws-first-then-azure-and-gcp.md) | Deliver AWS first, then Azure and GCP |
 | [0006](docs/adr/0006-govern-ai-coding-agents-with-deterministic-guardrails.md) | Govern AI coding agents with deterministic guardrails |
+| [0007](docs/adr/0007-use-bun-drizzle-and-tanstack-query-for-quill.md) | Use Bun, Drizzle ORM and TanStack Query for Quill |
+| [0008](docs/adr/0008-test-strategy-for-quill.md) | Test strategy for Quill |
 
 ## Roadmap
 
@@ -134,8 +137,10 @@ Delivered in phases ([ADR-0005](docs/adr/0005-deliver-aws-first-then-azure-and-g
 
 - [x] Repository governance: license, security policy, contribution guidelines, pre-commit hooks
 - [x] Architecture documentation and decision records
-- [x] Guardrails for AI coding agents: shared instructions, lint-on-edit hooks, permission policies
-- [ ] Quill monolith (Next.js and REST API)
+- [x] Guardrails for AI coding agents: shared instructions, lint-on-edit hooks, permission policies, required tests
+- [x] Quill monolith: notes REST API, OpenAPI contract, PostgreSQL with Drizzle, TanStack Query UI with infinite scroll
+- [x] Quill monolith tests: unit, component, integration (Testcontainers) and end to end (Playwright, axe) with a coverage gate
+- [ ] Quill monolith: OIDC sign-in, attachments and search
 - [ ] CI: build, test, scan, SBOM and image signing
 - [ ] **Phase 1 – AWS:** network, ECS on Fargate, EKS, data services, OIDC federation
 - [ ] Quill microservices and Helm charts

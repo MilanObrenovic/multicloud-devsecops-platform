@@ -12,3 +12,5 @@ records from the [template](0000-template.md).
 | [0004](0004-ship-quill-as-monolith-and-microservices.md) | Ship Quill as both a monolith and microservices | Accepted |
 | [0005](0005-deliver-aws-first-then-azure-and-gcp.md) | Deliver AWS first, then Azure and GCP | Accepted |
 | [0006](0006-govern-ai-coding-agents-with-deterministic-guardrails.md) | Govern AI coding agents with deterministic guardrails | Accepted |
+| [0007](0007-use-bun-drizzle-and-tanstack-query-for-quill.md) | Use Bun, Drizzle ORM and TanStack Query for Quill | Accepted |
+| [0008](0008-test-strategy-for-quill.md) | Test strategy for Quill | Accepted |

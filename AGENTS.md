@@ -41,6 +41,27 @@ Work is done only when deterministic checks pass, not when the code looks right.
 
 4. For infrastructure changes, run `terraform validate` / `tofu validate` and a plan,
    and summarise the plan (adds, changes, destroys) in the pull request.
+5. For application changes, add or update tests in the same change and run them
+   (see [Testing](#testing)).
+
+## Testing
+
+Every new or changed component, hook, route handler, repository, module or Go package
+under `apps/` comes with a new or updated test in the same change
+([ADR-0008](docs/adr/0008-test-strategy-for-quill.md)). This is enforced: pre-commit
+rejects source files without a test, and the agent Stop hook rejects finishing work in
+which code changed but its test did not.
+
+- **Where tests go:** next to the source file. `name.test.ts(x)` for unit and component
+  tests, `name.int.test.ts` for integration tests against PostgreSQL, and
+  `apps/<app>/e2e/*.spec.ts` for Playwright. Go uses `name_test.go`.
+- **Layers:** unit for logic, component tests (Testing Library + MSW) for React, integration
+  (Testcontainers) for SQL and migrations, end to end (Playwright + axe) for user journeys and
+  accessibility. Go services use table-driven tests, `httptest` and `testcontainers-go`.
+- **Coverage:** the monolith's Vitest coverage thresholds must hold; never lower them to pass.
+- **Exemptions:** only for files tested another way, listed with a reason in `.require-tests-ignore`.
+- Never skip, delete or weaken a failing test to make a change pass; fix the code or the test's
+  wrong assumption, and say which.
 
 ## Conventions by area
 
@@ -53,6 +74,26 @@ Work is done only when deterministic checks pass, not when the code looks right.
 - Encrypt data at rest and in transit; nothing is public by default.
 - No wildcard IAM actions or resources; least privilege, scoped to named resources.
 - Tag or label every resource with `project`, `environment` and `managed-by`.
+
+### TypeScript projects
+
+- Use **Bun** for everything: `bun install`, `bun add`, `bun run <script>`, `bunx <tool>`.
+  Never use npm, npx, yarn or pnpm, and never commit their lockfiles; commit `bun.lock`.
+
+### Frontend (Next.js)
+
+- Build all UI from [shadcn/ui](https://ui.shadcn.com) components in `src/components/ui/`.
+  Add missing ones with `bunx shadcn@latest add <component>`; do not hand-roll buttons,
+  inputs, dialogs, cards or other primitives, and do not add another component library.
+- Style layout with Tailwind utility classes and the theme tokens in `globals.css`
+  (for example `text-muted-foreground`); no CSS modules and no hard-coded colours.
+- Treat generated files in `src/components/ui/` as vendored: update them through the
+  shadcn CLI rather than editing them by hand.
+- Fetch and mutate server data with TanStack Query (query key factories, `infiniteQueryOptions`,
+  optimistic updates with rollback); never `useEffect` + `fetch`.
+- Access the database only through Drizzle in server-only modules (`import "server-only"`).
+  Change the schema in `src/db/schema.ts` and generate a migration with `bun run db:generate`;
+  never edit applied migrations.
 
 ### Containers and Kubernetes
 

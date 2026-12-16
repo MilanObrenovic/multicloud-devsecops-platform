@@ -1,0 +1,21 @@
+# Local development database. Not used in any deployed environment.
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: quill
+      POSTGRES_USER: quill
+      # Local-only credential; deployed environments use a secrets manager.
+      POSTGRES_PASSWORD: quill-local-dev-only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quill -d quill"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:

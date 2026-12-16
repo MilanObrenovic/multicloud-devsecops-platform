@@ -36,3 +36,11 @@ repos:
       - id: conventional-pre-commit
         stages: [commit-msg]
         args: [--strict]
+
+  - repo: local
+    hooks:
+      - id: require-tests
+        name: require tests for application code
+        entry: scripts/require-tests.sh
+        language: script
+        files: ^apps/.*\.(ts|tsx|go)$
