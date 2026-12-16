@@ -1,0 +1,71 @@
+name: Dependabot auto-merge
+
+# Queues Dependabot patch and minor updates for auto-merge. GitHub merges them only after
+# the required checks pass (CI passed, pre-commit). Major updates, and updates where a
+# package's maintainers changed, wait for a human review.
+#
+# Auto-merge is enabled with a GitHub App token, not GITHUB_TOKEN: a merge made with
+# GITHUB_TOKEN does not trigger workflows, so the release on main would never run.
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge
+    # Only Dependabot's own pull requests in this repository, never forks.
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read # read the Dependabot commit metadata
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: decide
+        name: Decide whether to auto-merge
+        env:
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          MAINTAINER_CHANGES: ${{ steps.metadata.outputs.maintainer-changes }}
+          DEPENDENCIES: ${{ steps.metadata.outputs.dependency-names }}
+        run: |
+          echo "Dependencies: ${DEPENDENCIES}"
+          echo "Update type: ${UPDATE_TYPE:-unknown}; maintainer changes: ${MAINTAINER_CHANGES}"
+          if [[ "${MAINTAINER_CHANGES}" == "true" ]]; then
+            echo "Maintainers changed: leaving this update for a human review."
+            echo "merge=false" >> "${GITHUB_OUTPUT}"
+          elif [[ "${UPDATE_TYPE}" == "version-update:semver-patch" || "${UPDATE_TYPE}" == "version-update:semver-minor" ]]; then
+            echo "merge=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "Not a patch or minor update: leaving it for a human review."
+            echo "merge=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - id: app-token
+        if: steps.decide.outputs.merge == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          # Dependabot-triggered runs can only read Dependabot secrets, not environment
+          # secrets; the token is limited to contents and pull requests on this repository.
+          client-id: ${{ secrets.AUTOMERGE_APP_CLIENT_ID }} # zizmor: ignore[secrets-outside-env]
+          private-key: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }} # zizmor: ignore[secrets-outside-env]
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Enable auto-merge
+        if: steps.decide.outputs.merge == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --merge "${PR_URL}"
