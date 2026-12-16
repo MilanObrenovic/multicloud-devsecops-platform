@@ -70,7 +70,7 @@ flowchart LR
 | Area | Tools |
 |------|-------|
 | Cloud providers | AWS, Azure, GCP |
-| Application | Next.js, TypeScript, Go, PostgreSQL, OpenAPI |
+| Application | Next.js, TypeScript, Bun, Drizzle ORM, TanStack Query, shadcn/ui, Tailwind CSS, Go, PostgreSQL, OpenAPI |
 | Containers and orchestration | Docker, Kubernetes, Helm, Kustomize, Gateway API |
 | Infrastructure as code | Terraform, OpenTofu, Terragrunt, Packer |
 | Configuration management | Ansible, Molecule |
@@ -127,6 +127,7 @@ The repository is a monorepo organised by concern rather than by cloud
 | [0004](docs/adr/0004-ship-quill-as-monolith-and-microservices.md) | Ship Quill as both a monolith and microservices |
 | [0005](docs/adr/0005-deliver-aws-first-then-azure-and-gcp.md) | Deliver AWS first, then Azure and GCP |
 | [0006](docs/adr/0006-govern-ai-coding-agents-with-deterministic-guardrails.md) | Govern AI coding agents with deterministic guardrails |
+| [0007](docs/adr/0007-use-bun-drizzle-and-tanstack-query-for-quill.md) | Use Bun, Drizzle ORM and TanStack Query for Quill |
 
 ## Roadmap
 
@@ -135,7 +136,7 @@ Delivered in phases ([ADR-0005](docs/adr/0005-deliver-aws-first-then-azure-and-g
 - [x] Repository governance: license, security policy, contribution guidelines, pre-commit hooks
 - [x] Architecture documentation and decision records
 - [x] Guardrails for AI coding agents: shared instructions, lint-on-edit hooks, permission policies
-- [x] Quill monolith: notes REST API, OpenAPI contract, PostgreSQL, tests
+- [x] Quill monolith: notes REST API, OpenAPI contract, PostgreSQL with Drizzle, TanStack Query UI with infinite scroll, tests
 - [ ] Quill monolith: OIDC sign-in, attachments and search
 - [ ] CI: build, test, scan, SBOM and image signing
 - [ ] **Phase 1 – AWS:** network, ECS on Fargate, EKS, data services, OIDC federation
