@@ -53,9 +53,15 @@ test.describe("notes", () => {
     await expect(noteTitles(page)).toHaveText(["Delete me", "Keep me"]);
 
     await page.getByRole("button", { name: "Delete Delete me" }).click();
+    const deleted = page.waitForResponse(
+      (response) => response.request().method() === "DELETE" && response.url().includes("/api/v1/notes/"),
+    );
     await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
 
+    // The list updates optimistically, before the server answers.
     await expect(noteTitles(page)).toHaveText(["Keep me"]);
+    // Reloading before the DELETE completes would abort it, so wait for the server first.
+    expect((await deleted).status()).toBe(204);
     await page.reload();
     await expect(noteTitles(page)).toHaveText(["Keep me"]);
   });
