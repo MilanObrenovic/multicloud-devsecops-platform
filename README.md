@@ -135,7 +135,8 @@ Delivered in phases ([ADR-0005](docs/adr/0005-deliver-aws-first-then-azure-and-g
 - [x] Repository governance: license, security policy, contribution guidelines, pre-commit hooks
 - [x] Architecture documentation and decision records
 - [x] Guardrails for AI coding agents: shared instructions, lint-on-edit hooks, permission policies
-- [ ] Quill monolith (Next.js and REST API)
+- [x] Quill monolith: notes REST API, OpenAPI contract, PostgreSQL, tests
+- [ ] Quill monolith: OIDC sign-in, attachments and search
 - [ ] CI: build, test, scan, SBOM and image signing
 - [ ] **Phase 1 – AWS:** network, ECS on Fargate, EKS, data services, OIDC federation
 - [ ] Quill microservices and Helm charts
