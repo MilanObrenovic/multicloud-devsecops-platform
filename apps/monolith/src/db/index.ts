@@ -43,3 +43,11 @@ export async function getDb(): Promise<Database> {
   globalForDb.db ??= drizzle(globalForDb.pgPool, { schema });
   return globalForDb.db;
 }
+
+/** Closes the connection pool (graceful shutdown and tests). */
+export async function closeDb(): Promise<void> {
+  const pool = globalForDb.pgPool;
+  globalForDb.pgPool = undefined;
+  globalForDb.db = undefined;
+  await pool?.end();
+}
