@@ -1,5 +1,7 @@
 # Multicloud DevSecOps Platform
 
+[![Lint](https://github.com/MilanObrenovic/multicloud-devsecops-platform/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/MilanObrenovic/multicloud-devsecops-platform/actions/workflows/lint.yml)
+[![Monolith](https://github.com/MilanObrenovic/multicloud-devsecops-platform/actions/workflows/monolith.yml/badge.svg?branch=main)](https://github.com/MilanObrenovic/multicloud-devsecops-platform/actions/workflows/monolith.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196.svg)](https://www.conventionalcommits.org/en/v1.0.0/)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://pre-commit.com/)
@@ -130,6 +132,7 @@ The repository is a monorepo organised by concern rather than by cloud
 | [0006](docs/adr/0006-govern-ai-coding-agents-with-deterministic-guardrails.md) | Govern AI coding agents with deterministic guardrails |
 | [0007](docs/adr/0007-use-bun-drizzle-and-tanstack-query-for-quill.md) | Use Bun, Drizzle ORM and TanStack Query for Quill |
 | [0008](docs/adr/0008-test-strategy-for-quill.md) | Test strategy for Quill |
+| [0009](docs/adr/0009-secure-the-container-supply-chain.md) | Secure the container supply chain |
 
 ## Roadmap
 
@@ -141,7 +144,7 @@ Delivered in phases ([ADR-0005](docs/adr/0005-deliver-aws-first-then-azure-and-g
 - [x] Quill monolith: notes REST API, OpenAPI contract, PostgreSQL with Drizzle, TanStack Query UI with infinite scroll
 - [x] Quill monolith tests: unit, component, integration (Testcontainers) and end to end (Playwright, axe) with a coverage gate
 - [ ] Quill monolith: OIDC sign-in, attachments and search
-- [ ] CI: build, test, scan, SBOM and image signing
+- [x] CI for the monolith: tests, distroless image, Trivy scans, SBOM, provenance attestations and keyless signing
 - [ ] **Phase 1 – AWS:** network, ECS on Fargate, EKS, data services, OIDC federation
 - [ ] Quill microservices and Helm charts
 - [ ] GitOps with Argo CD and progressive delivery with Argo Rollouts
