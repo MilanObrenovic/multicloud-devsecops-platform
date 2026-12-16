@@ -1,14 +1,13 @@
 name: Monolith
 
-# Tests, builds and scans the Quill monolith on every pull request. On main it also
-# publishes the image to GHCR, then signs it and attests its provenance and SBOM.
+# Tests, builds and scans the Quill monolith when a pull request changes it. On main it
+# also publishes the image to GHCR, then signs it and attests its provenance and SBOM.
+#
+# Pull requests always start this workflow, and the "CI passed" job always reports, so
+# it can be a required status check: jobs for unchanged areas are skipped, not missing.
 
 on:
   pull_request:
-    paths:
-      - apps/monolith/**
-      - apps/openapi/**
-      - .github/workflows/monolith.yml
   push:
     branches: [main]
     paths:
@@ -34,8 +33,45 @@ defaults:
     working-directory: apps/monolith
 
 jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      monolith: ${{ steps.filter.outputs.monolith }}
+    steps:
+      # A pull request is checked out as a merge commit: its first parent is the base
+      # branch, so diffing against it lists the files the pull request changes.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Detect changed areas
+        id: filter
+        working-directory: .
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ "${EVENT}" != "pull_request" ]]; then
+            # Pushes to main are filtered by path above; manual runs test everything.
+            echo "monolith=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          changed="$(git diff --name-only HEAD^1 HEAD)"
+          echo "Changed files:"
+          echo "${changed}"
+          if grep -qE '^(apps/monolith/|apps/openapi/|\.github/workflows/monolith\.yml$)' <<<"${changed}"; then
+            echo "monolith=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "monolith=false" >> "${GITHUB_OUTPUT}"
+          fi
+
   verify:
     name: Lint, type check and tests
+    needs: changes
+    if: needs.changes.outputs.monolith == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -65,6 +101,8 @@ jobs:
 
   e2e:
     name: End-to-end tests
+    needs: changes
+    if: needs.changes.outputs.monolith == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -108,7 +146,8 @@ jobs:
 
   image:
     name: Build and scan image
-    if: github.event_name == 'pull_request'
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.monolith == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -245,3 +284,31 @@ jobs:
             echo "gh attestation verify oci://${IMAGE}@${DIGEST} --repo ${GITHUB_REPOSITORY}"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # The single required status check. It passes when every job above either succeeded
+  # or was skipped because its area did not change, and fails on any failure or cancellation.
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [changes, verify, e2e, image]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: ${RESULTS}"
+          for result in ${RESULTS}; do
+            case "${result}" in
+              success | skipped) ;;
+              *)
+                echo "::error::A required job finished with '${result}'."
+                exit 1
+                ;;
+            esac
+          done
