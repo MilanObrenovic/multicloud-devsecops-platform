@@ -100,7 +100,8 @@ Security controls are applied at every stage of delivery rather than at the end:
 | Runtime | Network policies, mTLS between services, runtime threat detection |
 | Access | OIDC federation from CI to every cloud; workload identity for pods; no static keys |
 
-Details are in the [delivery pipeline](docs/architecture/delivery-pipeline.md#security-gates). To
+Details are in the [delivery pipeline](docs/architecture/delivery-pipeline.md#security-gates). Findings
+are triaged as described in [vulnerability management](docs/security/vulnerability-management.md). To
 report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Repository layout
