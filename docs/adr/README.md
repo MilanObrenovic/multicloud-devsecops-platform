@@ -14,3 +14,4 @@ records from the [template](0000-template.md).
 | [0006](0006-govern-ai-coding-agents-with-deterministic-guardrails.md) | Govern AI coding agents with deterministic guardrails | Accepted |
 | [0007](0007-use-bun-drizzle-and-tanstack-query-for-quill.md) | Use Bun, Drizzle ORM and TanStack Query for Quill | Accepted |
 | [0008](0008-test-strategy-for-quill.md) | Test strategy for Quill | Accepted |
+| [0009](0009-secure-the-container-supply-chain.md) | Secure the container supply chain | Accepted |
