@@ -34,6 +34,15 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    ignore:
+      # typescript-eslint supports TypeScript <6.1; TypeScript 7 breaks linting.
+      # Upgrade deliberately once typescript-eslint/typescript-eslint#10940 ships.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # Type definitions follow the Node.js major in the Dockerfile and CI,
+      # and are upgraded together with the runtime.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
     groups:
       production:
         dependency-type: production
