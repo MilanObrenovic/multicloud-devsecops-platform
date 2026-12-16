@@ -31,6 +31,14 @@ describe("GET /api/v1/notes", () => {
     expect(listNotes).toHaveBeenCalledWith(10, null);
   });
 
+  it("rejects an out-of-range limit with field-level errors", async () => {
+    const response = await GET(new Request("http://localhost/api/v1/notes?limit=1000"));
+
+    expect(response.status).toBe(400);
+    expect((await response.json()).errors[0].path).toBe("limit");
+    expect(listNotes).not.toHaveBeenCalled();
+  });
+
   it("rejects an invalid cursor without querying the database", async () => {
     const response = await GET(new Request("http://localhost/api/v1/notes?cursor=garbage"));
 
