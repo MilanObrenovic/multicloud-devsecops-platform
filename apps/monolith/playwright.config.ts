@@ -23,12 +23,12 @@ export default defineConfig({
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
   ],
-  // Migrate, then test against the production build, not the dev server.
+  // Migrate, then test the standalone production server, the same one the image runs.
   webServer: {
-    command: `bun run db:migrate && bun run build && bun run start --port ${PORT}`,
+    command: "bun run db:migrate && bun run build && bun run start",
     url: `${baseURL}/api/health/ready`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    env: { DATABASE_URL: process.env.DATABASE_URL },
+    env: { DATABASE_URL: process.env.DATABASE_URL, PORT: String(PORT), HOSTNAME: "127.0.0.1" },
   },
 });
