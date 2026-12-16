@@ -16,9 +16,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Quill UI rules
+## Quill rules
 
+- Use Bun: `bun install`, `bun run <script>`, `bunx <tool>`. Never npm, npx, yarn or pnpm.
+- Database: Drizzle schema in `src/db/schema.ts`; generate migrations with `bun run db:generate`
+  and review the SQL. Database code lives in server-only modules.
+- Server state on the client: TanStack Query with the key factory and options in
+  `src/lib/notes/queries.ts`. Mutations update the cache optimistically and roll back on error.
 - Use shadcn/ui components from `@/components/ui` for every UI element. Add new ones with
-  `npx shadcn@latest add <component>`; never hand-roll primitives or add another UI library.
+  `bunx shadcn@latest add <component>`; never hand-roll primitives or add another UI library.
 - Style with Tailwind utilities and theme tokens only; no CSS modules, no hard-coded colours.
 - This shadcn setup uses Base UI: compose with the `render` prop, not Radix's `asChild`.
