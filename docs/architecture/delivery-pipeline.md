@@ -66,4 +66,4 @@ the build and release stages; see [ADR-0009](../adr/0009-secure-the-container-su
 | Pull request | Image build and Trivy scan (vulnerabilities, secrets, misconfigurations) |
 | Merge to `main` | Push to GHCR, Trivy gate on the pushed digest, SARIF to code scanning |
 | Merge to `main` | Syft SPDX SBOM; SLSA provenance and SBOM attestations; cosign keyless signature |
-| Weekly | Dependabot updates for actions, base image digests and packages, after a 7-day cooldown |
+| Weekly | Dependabot updates for actions, base image digests and packages, after a 7-day cooldown; patch and minor updates auto-merge once the required checks pass, majors and updates with maintainer changes wait for review ([`dependabot-auto-merge.yml`](../../.github/workflows/dependabot-auto-merge.yml)) |
