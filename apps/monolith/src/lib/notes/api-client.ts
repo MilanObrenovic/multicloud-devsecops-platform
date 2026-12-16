@@ -43,6 +43,8 @@ export const notesApi = {
   },
 
   remove(id: string) {
-    return request<void>(`/api/v1/notes/${encodeURIComponent(id)}`, { method: "DELETE" });
+    // The note disappears from the list before the server confirms (optimistic update).
+    // keepalive lets the request finish if the user reloads or leaves the page meanwhile.
+    return request<void>(`/api/v1/notes/${encodeURIComponent(id)}`, { method: "DELETE", keepalive: true });
   },
 };

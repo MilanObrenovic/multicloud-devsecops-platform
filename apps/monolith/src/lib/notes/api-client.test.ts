@@ -1,6 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { makeNote, makePage } from "@/test/fixtures";
 import { ApiError, notesApi } from "./api-client";
 
@@ -98,6 +98,17 @@ describe("notesApi.remove", () => {
 
     await expect(notesApi.remove("a/b")).resolves.toBeUndefined();
     expect(path).toBe("/api/v1/notes/a%2Fb");
+  });
+
+  it("sends the request with keepalive so it survives leaving the page", async () => {
+    server.use(http.delete(`${BASE}/api/v1/notes/:id`, () => new HttpResponse(null, { status: 204 })));
+    // MSW rebuilds requests without the keepalive flag, so assert on the fetch options.
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+    await notesApi.remove("x");
+
+    expect(fetchSpy).toHaveBeenCalledWith("/api/v1/notes/x", expect.objectContaining({ method: "DELETE", keepalive: true }));
+    fetchSpy.mockRestore();
   });
 
   it("falls back to a generic message when the error body is not JSON", async () => {
