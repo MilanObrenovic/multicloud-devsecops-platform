@@ -54,6 +54,16 @@ Work is done only when deterministic checks pass, not when the code looks right.
 - No wildcard IAM actions or resources; least privilege, scoped to named resources.
 - Tag or label every resource with `project`, `environment` and `managed-by`.
 
+### Frontend (Next.js)
+
+- Build all UI from [shadcn/ui](https://ui.shadcn.com) components in `src/components/ui/`.
+  Add missing ones with `npx shadcn@latest add <component>`; do not hand-roll buttons,
+  inputs, dialogs, cards or other primitives, and do not add another component library.
+- Style layout with Tailwind utility classes and the theme tokens in `globals.css`
+  (for example `text-muted-foreground`); no CSS modules and no hard-coded colours.
+- Treat generated files in `src/components/ui/` as vendored: update them through the
+  shadcn CLI rather than editing them by hand.
+
 ### Containers and Kubernetes
 
 - Multi-stage builds, minimal or distroless base images, non-root user, pinned base image digests.
