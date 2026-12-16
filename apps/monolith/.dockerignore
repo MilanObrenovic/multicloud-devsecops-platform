@@ -1,0 +1,29 @@
+# Keep the build context to what `next build` needs.
+
+# Dependencies and build output are produced inside the image.
+node_modules
+.next
+*.tsbuildinfo
+
+# Secrets and local environment files.
+.env*
+
+# Tests, test tooling and reports.
+e2e
+src/test
+**/*.test.ts
+**/*.test.tsx
+vitest.config.mts
+playwright.config.ts
+coverage
+playwright-report
+test-results
+blob-report
+
+# Not needed in the image.
+Dockerfile
+.dockerignore
+compose.yaml
+README.md
+AGENTS.md
+CLAUDE.md
