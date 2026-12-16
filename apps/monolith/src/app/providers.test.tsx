@@ -20,6 +20,16 @@ describe("Providers", () => {
     expect(screen.getByText("shared client")).toBeInTheDocument();
   });
 
+  it("does not render a floating devtools toggle", () => {
+    render(
+      <Providers>
+        <p>content</p>
+      </Providers>,
+    );
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
   it("reuses one query client in the browser so the cache survives re-renders", () => {
     expect(getQueryClient()).toBe(getQueryClient());
   });
