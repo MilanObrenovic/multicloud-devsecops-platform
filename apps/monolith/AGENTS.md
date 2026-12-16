@@ -27,3 +27,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   `bunx shadcn@latest add <component>`; never hand-roll primitives or add another UI library.
 - Style with Tailwind utilities and theme tokens only; no CSS modules, no hard-coded colours.
 - This shadcn setup uses Base UI: compose with the `render` prop, not Radix's `asChild`.
+- Tests: every source change comes with a test change next to the file (`*.test.ts(x)`,
+  `*.int.test.ts`) or in `e2e/`. Follow `.claude/skills/testing/SKILL.md`. Run `bun run test`,
+  `bun run test:integration` and, for UI or route changes, `bun run test:e2e`.
