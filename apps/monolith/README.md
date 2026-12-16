@@ -16,7 +16,8 @@ See [ADR-0004](../../docs/adr/0004-ship-quill-as-monolith-and-microservices.md),
 - UI built entirely from [shadcn/ui](https://ui.shadcn.com) components (Base UI) and Tailwind CSS,
   with light and dark themes following the system setting
 - Request validation with Zod; errors as RFC 9457 Problem Details
-- Vitest for unit, cache and route handler tests
+- Vitest, Testing Library, MSW and Testcontainers for unit, component and integration tests;
+  Playwright and axe-core for end-to-end and accessibility tests
 
 ## Run locally
 
@@ -62,12 +63,26 @@ curl -s -X POST localhost:3000/api/v1/notes \
   -d '{"title":"First note","content":"Hello from Quill"}'
 ```
 
+## Tests
+
+Tests sit next to the code they cover ([ADR-0008](../../docs/adr/0008-test-strategy-for-quill.md)).
+
+| Command | Layer | Needs |
+|---------|-------|-------|
+| `bun run test` | Unit (`*.test.ts`) and component (`*.test.tsx`, jsdom + MSW) | Nothing |
+| `bun run test:integration` | Repository, migrations and route handlers against PostgreSQL 18 (`*.int.test.ts`) | Docker (Testcontainers) |
+| `bun run test:coverage` | All Vitest projects, with coverage thresholds (95% lines, 85% branches) | Docker |
+| `bun run test:e2e` | Playwright on the production build, desktop and mobile Chromium, axe WCAG 2.2 AA scans in light and dark mode | `docker compose up -d --wait` and `bunx playwright install chromium` |
+
+The end-to-end suite migrates the database, builds and starts the app on port 3100, and
+empties the `notes` table before each test. Reports are written to `playwright-report/`.
+
 ## Checks
 
 ```bash
 bun run lint
 bun run typecheck
-bun run test
+bun run test:all       # coverage gate + end-to-end
 bun run build
 ```
 
