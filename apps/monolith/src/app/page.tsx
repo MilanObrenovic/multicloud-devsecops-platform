@@ -1,4 +1,7 @@
-import { NotesApp } from "./notes-app";
+import { Suspense } from "react";
+import { NewNoteForm } from "@/components/notes/new-note-form";
+import { NotesSection } from "@/components/notes/notes-section";
+import { NotesSkeleton } from "@/components/notes/notes-skeleton";
 
 export default function Home() {
   return (
@@ -7,7 +10,11 @@ export default function Home() {
         <h1 className="text-3xl font-semibold tracking-tight">Quill</h1>
         <p className="text-muted-foreground text-sm">Your notes, everywhere.</p>
       </header>
-      <NotesApp />
+      <NewNoteForm />
+      {/* The static shell renders immediately; the first page of notes streams in. */}
+      <Suspense fallback={<NotesSkeleton />}>
+        <NotesSection />
+      </Suspense>
     </main>
   );
 }
