@@ -86,6 +86,32 @@ bun run test:all       # coverage gate + end-to-end
 bun run build
 ```
 
+## Container image
+
+The [Dockerfile](Dockerfile) builds a standalone Next.js server into a distroless Node.js image
+that runs as a non-root user ([ADR-0009](../../docs/adr/0009-secure-the-container-supply-chain.md)).
+Run it locally with the same hardening as in Kubernetes:
+
+```bash
+docker build -t quill-monolith:local .
+docker run --rm -p 3000:3000 \
+  --read-only --tmpfs /app/.next/cache:uid=65532,gid=65532 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  -e DATABASE_URL=postgres://quill:quill-local-dev-only@host.docker.internal:5432/quill \
+  quill-monolith:local
+```
+
+Every image published from `main` to `ghcr.io/milanobrenovic/quill-monolith` is scanned,
+signed and attested. Verify one before using it:
+
+```bash
+IMAGE=ghcr.io/milanobrenovic/quill-monolith@sha256:<digest>
+cosign verify "$IMAGE" \
+  --certificate-identity-regexp '^https://github.com/MilanObrenovic/multicloud-devsecops-platform/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+gh attestation verify "oci://$IMAGE" --repo MilanObrenovic/multicloud-devsecops-platform
+```
+
 ## Design notes
 
 - **Streaming with server prefetch.** The page shell is prerendered at build time. The first
