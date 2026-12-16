@@ -12,8 +12,8 @@ description: Create or change a GitHub Actions workflow under .github/workflows/
 - Set `concurrency` to cancel superseded runs on the same branch.
 - Set `timeout-minutes` on every job.
 - Do not use `paths` filters on `pull_request` in workflows that feed a required check: a
-  workflow that never starts leaves the check pending. Detect changes in a job instead,
-  skip unaffected jobs, and add them to the `needs` of the always-running `CI passed` gate.
+  workflow that never starts leaves the check pending. Every pull request runs the full
+  pipeline; add new jobs to the `needs` of the `CI passed` gate.
 
 ## 2. Security checklist
 
