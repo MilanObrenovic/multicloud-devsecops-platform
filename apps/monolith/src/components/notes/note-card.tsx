@@ -24,7 +24,7 @@ export function NoteCard({ note }: { note: Note }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="break-words">{note.title}</CardTitle>
+        <CardTitle className="wrap-break-word">{note.title}</CardTitle>
         <CardDescription>
           <LocalTime iso={note.updatedAt} />
         </CardDescription>
@@ -52,7 +52,7 @@ export function NoteCard({ note }: { note: Note }) {
       </CardHeader>
       {note.content && (
         <CardContent>
-          <p className="text-sm whitespace-pre-wrap break-words">{note.content}</p>
+          <p className="text-sm whitespace-pre-wrap wrap-break-word">{note.content}</p>
         </CardContent>
       )}
     </Card>
