@@ -1,8 +1,8 @@
 import { withErrorHandling } from "@/lib/http/handler";
 import { parseJsonBody } from "@/lib/http/json-body";
 import { problem, validationProblem } from "@/lib/http/problem";
-import { decodeCursor, encodeCursor } from "@/lib/notes/cursor";
-import { createNote, listNotes } from "@/lib/notes/repository";
+import { InvalidCursorError, loadNotesPage } from "@/lib/notes/pages";
+import { createNote } from "@/lib/notes/repository";
 import { createNoteSchema, listNotesQuerySchema } from "@/lib/notes/schema";
 
 export const GET = withErrorHandling(async (request: Request) => {
@@ -12,14 +12,15 @@ export const GET = withErrorHandling(async (request: Request) => {
     return validationProblem(parsed.error);
   }
 
-  const { limit, cursor } = parsed.data;
-  const after = cursor ? decodeCursor(cursor) : null;
-  if (cursor && !after) {
-    return problem(400, "Invalid request", { detail: "The cursor is invalid." });
+  try {
+    const { limit, cursor } = parsed.data;
+    return Response.json(await loadNotesPage(limit, cursor ?? null));
+  } catch (error) {
+    if (error instanceof InvalidCursorError) {
+      return problem(400, "Invalid request", { detail: error.message });
+    }
+    throw error;
   }
-
-  const { items, next } = await listNotes(limit, after);
-  return Response.json({ items, nextCursor: next ? encodeCursor(next) : null });
 });
 
 export const POST = withErrorHandling(async (request: Request) => {
