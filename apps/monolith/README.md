@@ -21,7 +21,7 @@ See [ADR-0004](../../docs/adr/0004-ship-quill-as-monolith-and-microservices.md),
 
 ## Run locally
 
-Requires Bun 1.3 or later, Node.js 24 or later, and Docker.
+Requires Bun 1.3 or later, Node.js 26 or later, and Docker.
 
 ```bash
 cp .env.example .env.local
